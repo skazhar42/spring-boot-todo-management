@@ -1,0 +1,15 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/todo_management
+    username: todo_app
+    password: todo_app_password
+  data:
+    redis:
+      host: localhost
+      port: 6379
+
+app:
+  admin:
+    username: ${ADMIN_USERNAME:admin}
+    email: ${ADMIN_EMAIL:admin@todomanagement.local}
+    password: ${ADMIN_PASSWORD:changeit123}
