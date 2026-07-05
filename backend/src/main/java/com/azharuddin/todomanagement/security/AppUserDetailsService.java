@@ -7,13 +7,13 @@ import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
-@Service
-@RequiredArgsConstructor
+@Service // registers this class as a Spring-managed bean in the service layer
+@RequiredArgsConstructor // lombok: generates a constructor for all `final` fields below, for constructor injection
 public class AppUserDetailsService implements UserDetailsService {
 
     private final UserRepository userRepository;
 
-    @Override
+    @Override // UserDetailsService: called by DaoAuthenticationProvider during authentication
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
         return userRepository.findByUsername(username)
                 .map(AppUserDetails::new)

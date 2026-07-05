@@ -15,7 +15,7 @@ import org.springframework.test.web.servlet.MockMvc;
 
 class TodoOwnershipTest extends AbstractIntegrationTest {
 
-    @Autowired
+    @Autowired // injects the MockMvc bean wired up by @AutoConfigureMockMvc on the base class
     private MockMvc mockMvc;
 
     @Autowired
@@ -24,7 +24,7 @@ class TodoOwnershipTest extends AbstractIntegrationTest {
     @Autowired
     private TestUsers testUsers;
 
-    @Test
+    @Test // marks this method as a JUnit 5 test case
     void usersOnlySeeTheirOwnTodosWhileAdminSeesAll() throws Exception {
         testUsers.createUser("carol");
         testUsers.createUser("dave");

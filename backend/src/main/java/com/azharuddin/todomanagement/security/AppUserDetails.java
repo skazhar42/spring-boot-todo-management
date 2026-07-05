@@ -9,7 +9,7 @@ import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
-@Getter
+@Getter // lombok: generates getId(), getUsername(), getPassword(), getRole(), isEnabled()
 public class AppUserDetails implements UserDetails {
 
     private final UUID id;
@@ -26,27 +26,27 @@ public class AppUserDetails implements UserDetails {
         this.enabled = user.isEnabled();
     }
 
-    @Override
+    @Override // UserDetails: authorities Spring Security checks hasRole()/hasAuthority() against
     public Collection<? extends GrantedAuthority> getAuthorities() {
         return List.of(new SimpleGrantedAuthority("ROLE_" + role));
     }
 
-    @Override
+    @Override // UserDetails: whether the account has expired
     public boolean isAccountNonExpired() {
         return true;
     }
 
-    @Override
+    @Override // UserDetails: whether the account is locked
     public boolean isAccountNonLocked() {
         return true;
     }
 
-    @Override
+    @Override // UserDetails: whether the credentials (password) have expired
     public boolean isCredentialsNonExpired() {
         return true;
     }
 
-    @Override
+    @Override // UserDetails: whether the account is enabled at all
     public boolean isEnabled() {
         return enabled;
     }

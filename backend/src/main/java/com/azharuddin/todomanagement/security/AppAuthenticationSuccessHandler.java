@@ -11,13 +11,13 @@ import org.springframework.security.core.Authentication;
 import org.springframework.security.web.authentication.AuthenticationSuccessHandler;
 import org.springframework.stereotype.Component;
 
-@Component
-@RequiredArgsConstructor
+@Component // registers this class as a Spring-managed bean, discovered via classpath component scan
+@RequiredArgsConstructor // lombok: generates a constructor for all `final` fields below, for constructor injection
 public class AppAuthenticationSuccessHandler implements AuthenticationSuccessHandler {
 
     private final ObjectMapper objectMapper;
 
-    @Override
+    @Override // implements AuthenticationSuccessHandler's contract method
     public void onAuthenticationSuccess(HttpServletRequest request, HttpServletResponse response,
             Authentication authentication) throws IOException {
         AppUserDetails principal = (AppUserDetails) authentication.getPrincipal();

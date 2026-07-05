@@ -7,8 +7,8 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 
-@Component
-@RequiredArgsConstructor
+@Component // registers this class as a Spring-managed bean so tests can @Autowired it
+@RequiredArgsConstructor // lombok: generates a constructor for all `final` fields below, for constructor injection
 public class TestUsers {
 
     public static final String RAW_PASSWORD = "password123";

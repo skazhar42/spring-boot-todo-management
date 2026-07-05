@@ -12,15 +12,15 @@ import org.springframework.transaction.annotation.Transactional;
  * Seeds a single ADMIN account on startup so the app has an admin identity to log in
  * with, since there is no self-service registration path to the ADMIN role.
  */
-@Component
-@RequiredArgsConstructor
-@Slf4j
+@Component // registers this class as a Spring-managed bean, discovered via classpath component scan
+@RequiredArgsConstructor // lombok: generates a constructor for all `final` fields below, for constructor injection
+@Slf4j // lombok: generates a static `log` field (SLF4J logger) for this class
 public class AdminSeeder implements CommandLineRunner {
 
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
 
-    @Value("${app.admin.username}")
+    @Value("${app.admin.username}") // injects this property from application.yml/env at bean creation
     private String adminUsername;
 
     @Value("${app.admin.email}")
@@ -29,8 +29,8 @@ public class AdminSeeder implements CommandLineRunner {
     @Value("${app.admin.password}")
     private String adminPassword;
 
-    @Override
-    @Transactional
+    @Override // CommandLineRunner: Spring Boot invokes this once, right after the app context starts
+    @Transactional // wraps this method in a single read-write DB transaction, committed/rolled back as one unit
     public void run(String... args) {
         if (userRepository.existsByUsername(adminUsername)) {
             log.info("Admin account '{}' already exists, skipping seed", adminUsername);

@@ -16,8 +16,8 @@ import org.testcontainers.utility.DockerImageName;
  * leading it to reuse a cached ApplicationContext wired to a stale, already-stopped
  * container's port.
  */
-@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.MOCK)
-@AutoConfigureMockMvc
+@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.MOCK) // boots the full Spring context for the test
+@AutoConfigureMockMvc // wires up an injectable MockMvc against that context, including the security filter chain
 public abstract class AbstractIntegrationTest {
 
     static final PostgreSQLContainer<?> POSTGRES;
@@ -31,7 +31,7 @@ public abstract class AbstractIntegrationTest {
         REDIS.start();
     }
 
-    @DynamicPropertySource
+    @DynamicPropertySource // registers property values resolved at runtime (container ports aren't known until started)
     static void registerProperties(DynamicPropertyRegistry registry) {
         registry.add("spring.datasource.url", POSTGRES::getJdbcUrl);
         registry.add("spring.datasource.username", POSTGRES::getUsername);

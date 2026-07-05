@@ -16,13 +16,13 @@ import org.springframework.stereotype.Component;
  * since {@link AccessDeniedException} thrown from {@code @PreAuthorize} at the AOP-proxy
  * layer does not reliably reach controller advice.
  */
-@Component
-@RequiredArgsConstructor
+@Component // registers this class as a Spring-managed bean, discovered via classpath component scan
+@RequiredArgsConstructor // lombok: generates a constructor for all `final` fields below, for constructor injection
 public class RestAccessDeniedHandler implements AccessDeniedHandler {
 
     private final ObjectMapper objectMapper;
 
-    @Override
+    @Override // AccessDeniedHandler: invoked when an authenticated user is denied by authorization
     public void handle(HttpServletRequest request, HttpServletResponse response, AccessDeniedException accessDeniedException)
             throws IOException {
         ProblemDetailSupport.write(response, objectMapper, HttpStatus.FORBIDDEN, "You do not have permission to perform this action");

@@ -17,7 +17,7 @@ import org.springframework.web.filter.OncePerRequestFilter;
  */
 public class CsrfCookieFilter extends OncePerRequestFilter {
 
-    @Override
+    @Override // OncePerRequestFilter: guarantees this runs exactly once per request in the filter chain
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain filterChain)
             throws ServletException, IOException {
         CsrfToken csrfToken = (CsrfToken) request.getAttribute(CsrfToken.class.getName());

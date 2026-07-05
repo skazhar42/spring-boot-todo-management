@@ -32,9 +32,9 @@ import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
-@Configuration
-@EnableWebSecurity
-@RequiredArgsConstructor
+@Configuration // marks this as a source of @Bean definitions for the Spring container
+@EnableWebSecurity // pulls in Spring Security's web filter chain support (disables Boot's default auto-config security)
+@RequiredArgsConstructor // lombok: generates a constructor for all `final` fields below, for constructor injection
 public class SecurityConfig {
 
     private final UserDetailsService userDetailsService;
@@ -45,7 +45,7 @@ public class SecurityConfig {
     private final RestAuthenticationEntryPoint authenticationEntryPoint;
     private final RestAccessDeniedHandler accessDeniedHandler;
 
-    @Bean
+    @Bean // registers the returned object as a Spring-managed bean
     public PasswordEncoder passwordEncoder() {
         return new BCryptPasswordEncoder();
     }

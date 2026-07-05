@@ -24,7 +24,7 @@ public class JsonUsernamePasswordAuthenticationFilter extends UsernamePasswordAu
         setFilterProcessesUrl("/api/auth/login");
     }
 
-    @Override
+    @Override // AbstractAuthenticationProcessingFilter: called on every request to the login URL
     public Authentication attemptAuthentication(HttpServletRequest request, HttpServletResponse response) {
         LoginRequest loginRequest;
         try {

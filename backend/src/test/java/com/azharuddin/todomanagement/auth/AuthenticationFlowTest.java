@@ -16,13 +16,13 @@ import org.springframework.test.web.servlet.MockMvc;
 
 class AuthenticationFlowTest extends AbstractIntegrationTest {
 
-    @Autowired
+    @Autowired // injects the MockMvc bean wired up by @AutoConfigureMockMvc on the base class
     private MockMvc mockMvc;
 
     @Autowired
     private ObjectMapper objectMapper;
 
-    @Test
+    @Test // marks this method as a JUnit 5 test case
     void registerLoginMeAndLogout() throws Exception {
         Cookie[] csrfCookies = AuthTestSupport.primeCsrfCookie(mockMvc);
         String registerBody = objectMapper.writeValueAsString(

@@ -11,14 +11,14 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-@Service
-@RequiredArgsConstructor
+@Service // registers this class as a Spring-managed bean in the service layer
+@RequiredArgsConstructor // lombok: generates a constructor for all `final` fields below, for constructor injection
 public class TodoService {
 
     private final TodoRepository todoRepository;
     private final UserRepository userRepository;
 
-    @Transactional
+    @Transactional // wraps this method in a single read-write DB transaction, committed/rolled back as one unit
     public TodoResponse create(CreateTodoRequest request, AppUserDetails principal) {
         User owner = userRepository.getReferenceById(principal.getId());
 
@@ -32,7 +32,7 @@ public class TodoService {
         return TodoResponse.from(saved);
     }
 
-    @Transactional(readOnly = true)
+    @Transactional(readOnly = true) // hints Hibernate to skip dirty-checking/flush since this only reads
     public List<TodoResponse> listForCurrentUser(AppUserDetails principal) {
         List<Todo> todos = Role.ADMIN.name().equals(principal.getRole())
                 ? todoRepository.findAll()
